@@ -1,0 +1,8 @@
+base_config: base.yaml
+model_config: fno_baseline.yaml
+
+experiment:
+  run_name: fno_fp32_benchmark
+
+quantization:
+  method: none

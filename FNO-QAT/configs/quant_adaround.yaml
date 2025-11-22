@@ -1,0 +1,24 @@
+base_config: base.yaml
+model_config: fno_baseline.yaml
+
+experiment:
+  run_name: fno_adaround_ptq
+
+paths:
+  base_checkpoint: /home/bullat/projects/FoundNO/experiments/checkpoints/best_waterflood_fno.pt
+
+quantization:
+  method: adaround
+  base_checkpoint: /home/bullat/projects/FoundNO/experiments/checkpoints/best_waterflood_fno.pt
+  bits: 8
+  activation_bits: 8
+  per_channel: true
+  symmetric: true
+  activation_symmetric: false
+  activation_per_channel: false
+  calibrate_steps: 100
+  rounding_iters: 2000
+  rounding_reg: 0.0001
+
+training:
+  epochs: 0  # PTQ — no training, only calibration

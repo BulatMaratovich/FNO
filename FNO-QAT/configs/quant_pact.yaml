@@ -1,0 +1,17 @@
+base_config: base.yaml
+model_config: fno_baseline.yaml
+
+experiment:
+  run_name: fno_pact_qat
+
+quantization:
+  method: pact
+  bits: 8
+  activation_bits: 8
+  per_channel: true           # per-channel weights
+  symmetric: true
+  alpha_init: 6.0             # initial PACT clipping
+  activation_signed: true
+  activation_per_channel: false
+  calibrate_steps: 0
+

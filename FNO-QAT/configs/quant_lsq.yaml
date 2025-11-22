@@ -1,0 +1,13 @@
+base_config: base.yaml
+model_config: fno_baseline.yaml
+
+experiment:
+  run_name: fno_lsq_qat
+
+quantization:
+  method: lsq
+  per_channel: true
+  alpha_init: 1.0
+  activation_symmetric: true
+  activation_per_channel: false
+  calibrate_steps: 0

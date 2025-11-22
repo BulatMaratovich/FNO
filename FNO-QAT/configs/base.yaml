@@ -1,0 +1,55 @@
+paths:
+  dataset_path: data/cleaned_data_on_off_2.hdf5
+  stats_path: data/cleaned_data_on_off_2_stats.json
+  checkpoints_dir: runs
+  results_dir: results
+
+experiment:
+  device: cuda
+  seed: 42
+  run_name: baseline_fno
+
+data:
+  split:
+    train_t: [2, 24]
+    val_t: [25, 36]
+    test_t: [37, 37]
+  batch_size: 4
+  num_workers: 4
+  normalize:
+    type: standard
+    per_channel: true
+  mode: mgkn
+  t_in: 12
+
+model:
+  in_channels: 4
+  out_channels: 2
+  width: 64
+  n_layers: 4
+  modes1: 16
+  modes2: 16
+  use_grid: true
+  dropout: 0.0
+
+optimization:
+  lr: 0.002
+  weight_decay: 0.0
+  betas: [0.9, 0.999]
+
+training:
+  epochs: 50
+  grad_clip: 1.0
+
+quantization:
+  method: none
+  bits: 8
+  activation_bits: 8
+  per_channel: true
+  symmetric: true
+  activation_symmetric: false
+  activation_per_channel: false
+  calibrate_steps: 128
+
+logging:
+  backend: null

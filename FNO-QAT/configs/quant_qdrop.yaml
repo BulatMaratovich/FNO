@@ -1,0 +1,16 @@
+base_config: base.yaml
+model_config: fno_baseline.yaml
+
+experiment:
+  run_name: fno_qdrop_qat
+
+quantization:
+  method: qdrop
+  bits: 8
+  activation_bits: 8
+  per_channel: true            # per-channel weights
+  symmetric: true
+  qdrop_p: 0.2                 # probability to drop fake-quant for activations
+  activation_per_channel: false
+  calibrate_steps: 0
+

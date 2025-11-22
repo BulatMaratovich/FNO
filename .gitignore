@@ -209,3 +209,32 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Папки с данными
+data/*
+
+# FNO-QAT специфичные исключения
+FNO-QAT/data
+FNO-QAT/runs/
+FNO-QAT/results/
+FNO-QAT/int8_models/
+FNO-QAT/*.ckpt
+FNO-QAT/*.onnx
+FNO-QAT/*.tar.gz
+FNO-QAT/*.pth
+
+# Windows Zone.Identifier файлы
+*Zone.Identifier
+
+# SARIF файлы (отчеты статического анализа)
+*.sarif
+
+# MD файлы (кроме README.md)
+FNO-QAT/QUANTIZATION_RESULTS.md
+FNO-QAT/INT8_IMPLEMENTATION_SUMMARY.md
+FNO-QAT/FINAL_RESULTS.md
+FNO-QAT/FFT_QUANTIZATION_RESEARCH.md
+FNO-QAT/RUN_ON_GPU.md
+FNO-QAT/QUICKSTART.md
+FNO-QAT/FFT_QAT_README.md
+FNO-QAT/FILES_CREATED.md

@@ -1,0 +1,18 @@
+base_config: base.yaml
+model_config: fno_baseline.yaml
+
+experiment:
+  run_name: fno_apot_qat
+
+quantization:
+  method: apot
+  bits: 8
+  activation_bits: 8
+  per_channel: false           # APoT weights are per-tensor in current impl
+  symmetric: true
+  activation_symmetric: false
+  activation_per_channel: false
+  apot_m: 2                    # APoT parameters (m groups, k bits per group)
+  apot_k: 4
+  calibrate_steps: 0
+
